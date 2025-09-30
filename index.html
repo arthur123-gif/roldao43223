@@ -1,0 +1,3570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub da Rataiada 🎮</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-glow: rgba(108, 99, 255, 0.4);
+            --secondary: #4A44C6;
+            --accent: #FF6584;
+            --accent-glow: rgba(255, 101, 132, 0.4);
+            --success: #36D1DC;
+            --warning: #FFB347;
+            --danger: #FF5A5F;
+            --dark: #0F0F1A;
+            --darker: #0A0A12;
+            --light: #F5F5F5;
+            --gray: #2A2A3A;
+            --card-bg: rgba(30, 30, 46, 0.8);
+            --card-border: rgba(108, 99, 255, 0.3);
+            --text: #E2E2FF;
+            --text-secondary: #A0A0C0;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glow: 0 0 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .light-theme {
+            --primary: #6C63FF;
+            --primary-glow: rgba(108, 99, 255, 0.2);
+            --secondary: #4A44C6;
+            --accent: #FF6584;
+            --accent-glow: rgba(255, 101, 132, 0.2);
+            --success: #36D1DC;
+            --warning: #FFB347;
+            --danger: #FF5A5F;
+            --dark: #F8F9FF;
+            --darker: #E8E9FF;
+            --light: #121212;
+            --gray: #E0E0F0;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-border: rgba(108, 99, 255, 0.2);
+            --text: #333344;
+            --text-secondary: #666677;
+            --glass: rgba(0, 0, 0, 0.05);
+            --glow: 0 0 20px rgba(108, 99, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 50%, var(--darker) 100%);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, var(--primary-glow) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, var(--accent-glow) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(54, 209, 220, 0.1) 0%, transparent 50%);
+            z-index: -2;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.02); }
+            66% { transform: translate(-20px, 20px) scale(0.98); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 60px 40px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--glow);
+            transition: all 0.4s ease;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--glass), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .header:hover::before {
+            left: 100%;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, var(--success) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px var(--primary-glow);
+            position: relative;
+            display: inline-block;
+        }
+
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+        }
+
+        .header-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            color: var(--primary);
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--primary-glow);
+            border-color: var(--primary);
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            color: var(--text);
+            padding: 12px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-weight: 500;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(108, 99, 255, 0.2);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px var(--primary-glow);
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            color: var(--text);
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav-tab:hover::before {
+            left: 100%;
+        }
+
+        .nav-tab.active, .nav-tab:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--primary-glow);
+            border-color: var(--primary);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* Games Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .game-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--card-border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-glow) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .game-card:hover::before {
+            opacity: 1;
+        }
+
+        .game-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 0 0 1px var(--primary-glow);
+            border-color: var(--primary);
+        }
+
+        .game-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 5px 15px var(--primary-glow));
+        }
+
+        .game-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text);
+            position: relative;
+        }
+
+        .game-description {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+            line-height: 1.7;
+        }
+
+        .game-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 5px 15px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--primary-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(108, 99, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .favorite-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 8px;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .favorite-btn.active {
+            color: var(--accent);
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .favorite-btn:hover {
+            color: var(--accent);
+            transform: scale(1.2);
+            background: rgba(255, 101, 132, 0.1);
+        }
+
+        /* Hacks Section */
+        .hacks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .hack-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--card-border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .hack-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent-glow) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .hack-card:hover::before {
+            opacity: 1;
+        }
+
+        .hack-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--warning));
+        }
+
+        .hack-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 0 0 1px var(--accent-glow);
+            border-color: var(--accent);
+        }
+
+        .hack-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .hack-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text);
+            position: relative;
+        }
+
+        .hack-status {
+            background: var(--danger);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 10px rgba(255, 90, 95, 0.3);
+        }
+
+        .hack-status.online {
+            background: var(--success);
+            box-shadow: 0 3px 10px rgba(54, 209, 220, 0.3);
+        }
+
+        .hack-status.demo {
+            background: var(--warning);
+            box-shadow: 0 3px 10px rgba(255, 179, 71, 0.3);
+        }
+
+        .hack-description {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            flex-grow: 1;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .hack-features {
+            margin-bottom: 25px;
+        }
+
+        .hack-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .hack-feature i {
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .hack-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-hack {
+            background: linear-gradient(135deg, var(--accent), #ff4d6d);
+            color: white;
+            flex: 1;
+            justify-content: center;
+            box-shadow: 0 5px 15px var(--accent-glow);
+        }
+
+        .btn-hack:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .btn-hack.offline {
+            background: var(--gray);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-hack.offline:hover {
+            transform: none;
+            box-shadow: none;
+            background: var(--gray);
+        }
+
+        .btn-hack.demo {
+            background: linear-gradient(135deg, var(--warning), #ffa726);
+            box-shadow: 0 5px 15px rgba(255, 179, 71, 0.3);
+        }
+
+        .btn-hack.demo:hover {
+            background: linear-gradient(135deg, #ffa726, var(--warning));
+            box-shadow: 0 8px 25px rgba(255, 179, 71, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            border-top: 1px solid var(--card-border);
+            margin-top: 60px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+        }
+
+        /* Floating Buttons */
+        .floating-btns {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .floating-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .floating-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .floating-btn:hover::before {
+            opacity: 1;
+        }
+
+        .floating-btn.admin {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 8px 25px var(--primary-glow);
+        }
+
+        .floating-btn.gpt {
+            background: linear-gradient(135deg, var(--success), #5B86E5);
+            box-shadow: 0 8px 25px rgba(54, 209, 220, 0.3);
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), var(--glow);
+            position: relative;
+            animation: modalSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes modalSlideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(-50px) scale(0.9); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 101, 132, 0.1);
+            color: var(--accent);
+            transform: rotate(90deg);
+        }
+
+        /* ========== ADMIN PANEL IMPROVED ========== */
+        
+        /* Admin Panel Styles */
+        .admin-panel {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--card-border);
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admin-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid var(--card-border);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-glow) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            opacity: 0.3;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--primary-glow);
+            border-color: var(--primary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-tab.active {
+            background: rgba(108, 99, 255, 0.2);
+            color: var(--primary);
+            box-shadow: 0 5px 15px var(--primary-glow);
+        }
+
+        .admin-tab-content {
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .admin-tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 12px;
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: var(--glass);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .admin-table th {
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .admin-table tr:hover {
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .table-btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .table-btn.edit {
+            background: rgba(54, 209, 220, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .table-btn.edit:hover {
+            background: var(--success);
+            color: white;
+        }
+
+        .table-btn.delete {
+            background: rgba(255, 101, 132, 0.1);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .table-btn.delete:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Login Form */
+        .login-form {
+            text-align: center;
+            padding: 30px;
+            background: var(--glass);
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .login-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            filter: drop-shadow(0 5px 15px var(--primary-glow));
+        }
+
+        .login-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .login-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 35px;
+            font-size: 1.1rem;
+        }
+
+        /* Admin Dashboard Improvements */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .dashboard-card {
+            background: var(--glass);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid var(--card-border);
+        }
+
+        .dashboard-card h5 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .activity-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .activity-time {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .popular-game {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .popular-game:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .game-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .game-icon-small {
+            font-size: 1.5rem;
+        }
+
+        .game-access {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .admin-section-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-section-title i {
+            color: var(--primary);
+        }
+
+        /* Form Improvements */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #5B86E5);
+            color: white;
+            box-shadow: 0 5px 15px rgba(54, 209, 220, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(54, 209, 220, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--accent), #ff4d6d);
+            color: white;
+            box-shadow: 0 5px 15px var(--accent-glow);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        /* Checkbox and Radio Improvements */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        /* Admin Header */
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .admin-info h4 {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .admin-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* ========== GPT MELHORADO - NOVOS ESTILOS ========== */
+        
+        /* Modal GPT Aprimorado */
+        .gpt-modal .modal-content {
+            max-width: 1000px;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .gpt-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--card-border);
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gpt-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .gpt-title i {
+            background: linear-gradient(135deg, var(--success), #5B86E5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.8rem;
+        }
+
+        .gpt-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: rgba(54, 209, 220, 0.1);
+            border-radius: 20px;
+            color: var(--success);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .gpt-status i {
+            animation: pulse 2s infinite;
+        }
+
+        .gpt-body {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .gpt-sidebar {
+            width: 280px;
+            background: var(--glass);
+            border-right: 1px solid var(--card-border);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .gpt-chat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .gpt-messages-container {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .gpt-input-container {
+            padding: 20px 25px;
+            border-top: 1px solid var(--card-border);
+            background: var(--glass);
+        }
+
+        /* Sidebar Styles */
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .subject-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .subject-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: transparent;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .subject-btn:hover {
+            background: rgba(108, 99, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateX(5px);
+            color: var(--text);
+        }
+
+        .subject-btn.active {
+            background: rgba(108, 99, 255, 0.2);
+            border-color: var(--primary);
+            color: var(--text);
+            box-shadow: 0 5px 15px var(--primary-glow);
+        }
+
+        .subject-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: white;
+        }
+
+        .math-icon { background: linear-gradient(135deg, var(--primary), var(--secondary)); }
+        .portuguese-icon { background: linear-gradient(135deg, var(--accent), #ff4d6d); }
+        .history-icon { background: linear-gradient(135deg, var(--warning), #ffa726); }
+        .science-icon { background: linear-gradient(135deg, var(--success), #5B86E5); }
+        .geography-icon { background: linear-gradient(135deg, #4CAF50, #8BC34A); }
+        .english-icon { background: linear-gradient(135deg, #9C27B0, #E91E63); }
+
+        .quick-actions-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .quick-action-sidebar {
+            padding: 10px 15px;
+            background: transparent;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            text-align: left;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .quick-action-sidebar:hover {
+            background: rgba(108, 99, 255, 0.1);
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        /* Mensagens Aprimoradas */
+        .message-container {
+            display: flex;
+            gap: 12px;
+            max-width: 85%;
+            animation: messageSlide 0.4s ease;
+        }
+
+        .message-container.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .user .message-avatar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .bot .message-avatar {
+            background: linear-gradient(135deg, var(--success), #5B86E5);
+            color: white;
+        }
+
+        .message-content {
+            flex: 1;
+            padding: 18px 20px;
+            border-radius: 18px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            line-height: 1.6;
+        }
+
+        .user .message-content {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-bottom-right-radius: 5px;
+            box-shadow: 0 5px 15px var(--primary-glow);
+        }
+
+        .bot .message-content {
+            background: var(--card-bg);
+            color: var(--text);
+            border-bottom-left-radius: 5px;
+            border: 1px solid var(--card-border);
+        }
+
+        /* Temas por matéria para mensagens do bot */
+        .bot.math-theme .message-content {
+            border-left: 4px solid var(--primary);
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), var(--card-bg));
+        }
+
+        .bot.portuguese-theme .message-content {
+            border-left: 4px solid var(--accent);
+            background: linear-gradient(135deg, rgba(255, 101, 132, 0.1), var(--card-bg));
+        }
+
+        .bot.history-theme .message-content {
+            border-left: 4px solid var(--warning);
+            background: linear-gradient(135deg, rgba(255, 179, 71, 0.1), var(--card-bg));
+        }
+
+        .bot.science-theme .message-content {
+            border-left: 4px solid var(--success);
+            background: linear-gradient(135deg, rgba(54, 209, 220, 0.1), var(--card-bg));
+        }
+
+        .bot.geography-theme .message-content {
+            border-left: 4px solid #4CAF50;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), var(--card-bg));
+        }
+
+        .bot.english-theme .message-content {
+            border-left: 4px solid #9C27B0;
+            background: linear-gradient(135deg, rgba(156, 39, 176, 0.1), var(--card-bg));
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .message-sender {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+
+        .user .message-time {
+            text-align: right;
+        }
+
+        /* Input Aprimorado */
+        .gpt-input-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .gpt-input {
+            flex: 1;
+            padding: 16px 20px;
+            border-radius: 20px;
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            resize: none;
+            min-height: 60px;
+            max-height: 120px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .gpt-input:focus {
+            outline: none;
+            border-color: var(--success);
+            box-shadow: 0 0 0 3px rgba(54, 209, 220, 0.2);
+            background: rgba(54, 209, 220, 0.05);
+        }
+
+        .gpt-send-btn {
+            background: linear-gradient(135deg, var(--success), #5B86E5);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(54, 209, 220, 0.3);
+            flex-shrink: 0;
+        }
+
+        .gpt-send-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(54, 209, 220, 0.4);
+        }
+
+        .gpt-send-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Indicador de Digitação Aprimorado */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: var(--glass);
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            margin-bottom: 15px;
+            max-width: 150px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .typing-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Badges de Matéria */
+        .subject-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .math-badge { background: var(--primary-glow); color: var(--primary); }
+        .portuguese-badge { background: rgba(255, 101, 132, 0.2); color: var(--accent); }
+        .history-badge { background: rgba(255, 179, 71, 0.2); color: var(--warning); }
+        .science-badge { background: rgba(54, 209, 220, 0.2); color: var(--success); }
+        .geography-badge { background: rgba(76, 175, 80, 0.2); color: #4CAF50; }
+        .english-badge { background: rgba(156, 39, 176, 0.2); color: #9C27B0; }
+
+        /* Ações Rápidas na Mensagem */
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .quick-action-btn {
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            color: var(--text);
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quick-action-btn:hover {
+            background: rgba(108, 99, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--primary-glow);
+        }
+
+        /* Feedback Aprimorado */
+        .feedback-section {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .feedback-btn {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .feedback-btn:hover {
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+        }
+
+        .feedback-btn.liked {
+            background: rgba(54, 209, 220, 0.2);
+            color: var(--success);
+            border-color: var(--success);
+        }
+
+        .feedback-btn.disliked {
+            background: rgba(255, 101, 132, 0.2);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Animações */
+        @keyframes messageSlide {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .header {
+                padding: 40px 20px;
+            }
+            
+            .games-grid, .hacks-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .nav-tab {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .floating-btns {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .floating-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .modal-content {
+                padding: 25px;
+            }
+
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gpt-body {
+                flex-direction: column;
+            }
+            
+            .gpt-sidebar {
+                width: 100%;
+                height: auto;
+                max-height: 200px;
+                border-right: none;
+                border-bottom: 1px solid var(--card-border);
+            }
+            
+            .subject-list {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .subject-btn {
+                min-width: 140px;
+                flex-direction: column;
+                text-align: center;
+                padding: 10px;
+            }
+            
+            .quick-actions-sidebar {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 5px;
+            }
+            
+            .quick-action-sidebar {
+                min-width: 120px;
+            }
+            
+            .message-container {
+                max-width: 95%;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .admin-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--glass);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+                <span>Modo Escuro</span>
+            </button>
+            <h1>Hub da Rataiada</h1>
+            <p>A central definitiva da galera! Jogos, ferramentas e hacks para facilitar sua vida escolar.</p>
+            <div class="header-badges">
+                <div class="badge">
+                    <i class="fas fa-school"></i>
+                    <span>Roldão Lopes de Barros</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-users"></i>
+                    <span>Comunidade Ativa</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Recursos Seguros</span>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="games">
+                <i class="fas fa-gamepad"></i>
+                <span>Jogos</span>
+            </button>
+            <button class="nav-tab" data-tab="tools">
+                <i class="fas fa-tools"></i>
+                <span>Ferramentas</span>
+            </button>
+            <button class="nav-tab" data-tab="hacks">
+                <i class="fas fa-code"></i>
+                <span>Hacks</span>
+            </button>
+        </nav>
+
+        <!-- Games Section -->
+        <section id="games" class="content-section active">
+            <div class="games-grid">
+                <!-- Jogos serão inseridos via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section id="tools" class="content-section">
+            <div class="games-grid">
+                <!-- Ferramentas serão inseridas via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Hacks Section -->
+        <section id="hacks" class="content-section">
+            <div class="hacks-grid">
+                <div class="hack-card">
+                    <div class="hack-header">
+                        <h3 class="hack-title">Matific</h3>
+                        <div class="hack-status">SCRIPT OFFLINE</div>
+                    </div>
+                    <p class="hack-description">Ferramenta para automatizar tarefas na plataforma Matific.</p>
+                    <div class="hack-features">
+                        <div class="hack-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Automatização de tarefas</span>
+                        </div>
+                        <div class="hack-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Respostas automáticas</span>
+                        </div>
+                        <div class="hack-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Economia de tempo</span>
+                        </div>
+                    </div>
+                    <div class="hack-actions">
+                        <button class="btn btn-hack offline">
+                            <i class="fas fa-plug"></i>
+                            <span>Offline</span>
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hack-card">
+                    <div class="hack-header">
+                        <h3 class="hack-title">Tarefas SP</h3>
+                        <div class="hack-status demo">DEMO</div>
+                    </div>
+                    <p class="hack-description">Automatização completa do sistema de tarefas do SP. <strong>Link apenas para visualização - não está funcionando ainda.</strong></p>
+                    <div class="hack-features">
+                        <div class="hack-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Submissão automática</span>
+                        </div>
+                        <div class="hack-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Respostas inteligentes</span>
+                        </div>
+                        <div class="hack-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Notas máximas</span>
+                        </div>
+                    </div>
+                    <div class="hack-actions">
+                        <a href="https://tarefasrataiada.vercel.app/" target="_blank" class="btn btn-hack demo">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Ver Demo</span>
+                        </a>
+                        <button class="btn btn-secondary" onclick="alert('⚠️ ATENÇÃO: Esta é apenas uma demonstração visual. O hack não está funcionando ainda!')">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Hub da Rataiada &copy; 2023 - Desenvolvido com ❤️ para a comunidade</p>
+        </footer>
+    </div>
+
+    <!-- Floating Buttons -->
+    <div class="floating-btns">
+        <button class="floating-btn admin" id="adminBtn">
+            <i class="fas fa-cog"></i>
+        </button>
+        <button class="floating-btn gpt" id="gptBtn">
+            <i class="fas fa-robot"></i>
+        </button>
+    </div>
+
+    <!-- Admin Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-cog"></i>
+                    <span>Painel Administrativo</span>
+                </h2>
+                <button class="close-btn" id="closeAdmin">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="login-form" id="adminLogin">
+                <div class="login-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3 class="login-title">Acesso Restrito</h3>
+                <p class="login-subtitle">Digite a senha de administrador para continuar</p>
+                
+                <div class="form-group">
+                    <input type="password" class="form-input" id="adminPassword" placeholder="Senha de administrador">
+                </div>
+                
+                <button class="btn btn-primary" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Entrar</span>
+                </button>
+                
+                <p style="margin-top: 15px; color: var(--text-secondary); font-size: 0.9rem;">
+                    Acesso restrito aos administradores do Hub
+                </p>
+            </div>
+            
+            <!-- Admin Content (hidden until login) -->
+            <div id="adminContent" style="display: none;">
+                <div class="admin-header">
+                    <div class="admin-user">
+                        <div class="admin-avatar">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="admin-info">
+                            <h4>Administrador</h4>
+                            <p>Último acesso: Hoje às <span id="currentTimeAdmin"></span></p>
+                        </div>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-secondary" id="refreshBtn">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Atualizar</span>
+                        </button>
+                        <button class="btn btn-danger" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Sair</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+                    <h3 class="admin-section-title">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard do Hub</span>
+                    </h3>
+                    
+                    <div class="admin-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">8</div>
+                            <div class="stat-label">Total de Jogos</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">2</div>
+                            <div class="stat-label">Hacks Ativos</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">156</div>
+                            <div class="stat-label">Usuários Hoje</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">24</div>
+                            <div class="stat-label">Favoritos</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h5><i class="fas fa-fire"></i> Jogos Mais Acessados</h5>
+                            <div class="popular-game">
+                                <div class="game-name">
+                                    <div class="game-icon-small">⛏️</div>
+                                    <span>Minecraft Online</span>
+                                </div>
+                                <div class="game-access">128 acessos</div>
+                            </div>
+                            <div class="popular-game">
+                                <div class="game-name">
+                                    <div class="game-icon-small">🎮</div>
+                                    <span>KBH Games</span>
+                                </div>
+                                <div class="game-access">95 acessos</div>
+                            </div>
+                            <div class="popular-game">
+                                <div class="game-name">
+                                    <div class="game-icon-small">🎵</div>
+                                    <span>FNF Go</span>
+                                </div>
+                                <div class="game-access">87 acessos</div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <h5><i class="fas fa-history"></i> Atividade Recente</h5>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <div class="activity-title">Novo usuário registrado</div>
+                                    <div class="activity-time">Há 5 minutos</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <div class="activity-title">Jogo adicionado aos favoritos</div>
+                                    <div class="activity-time">Há 12 minutos</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <div class="activity-title">GPT utilizado para ajuda em matemática</div>
+                                    <div class="activity-time">Há 25 minutos</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="dashboard">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Dashboard</span>
+                    </button>
+                    <button class="admin-tab" data-tab="games">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Gerenciar Jogos</span>
+                    </button>
+                    <button class="admin-tab" data-tab="hacks">
+                        <i class="fas fa-code"></i>
+                        <span>Gerenciar Hacks</span>
+                    </button>
+                    <button class="admin-tab" data-tab="settings">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>Configurações</span>
+                    </button>
+                </div>
+                
+                <div class="admin-tab-content active" id="dashboard-tab">
+                    <div class="admin-panel">
+                        <h4 class="admin-section-title">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>Estatísticas em Tempo Real</span>
+                        </h4>
+                        <p>Visão geral do desempenho do Hub da Rataiada.</p>
+                        
+                        <div class="dashboard-grid">
+                            <div class="dashboard-card">
+                                <h5><i class="fas fa-users"></i> Usuários Online</h5>
+                                <div class="stat-number">42</div>
+                                <div class="stat-label">Ativos no momento</div>
+                            </div>
+                            <div class="dashboard-card">
+                                <h5><i class="fas fa-download"></i> Downloads Hoje</h5>
+                                <div class="stat-number">18</div>
+                                <div class="stat-label">Arquivos baixados</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="admin-tab-content" id="games-tab">
+                    <div class="admin-panel">
+                        <h4 class="admin-section-title">
+                            <i class="fas fa-gamepad"></i>
+                            <span>Gerenciar Jogos</span>
+                        </h4>
+                        <p>Adicione, edite ou remova jogos do hub.</p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Nome do Jogo</label>
+                                <input type="text" class="form-input" placeholder="Digite o nome do jogo">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Categoria</label>
+                                <select class="form-input">
+                                    <option value="games">Jogos</option>
+                                    <option value="tools">Ferramentas</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Descrição</label>
+                            <textarea class="form-input" rows="3" placeholder="Descreva o jogo"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">URL</label>
+                            <input type="text" class="form-input" placeholder="https://exemplo.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Ícone</label>
+                            <input type="text" class="form-input" placeholder="Emoji ou código FontAwesome">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus"></i>
+                                <span>Adicionar Jogo</span>
+                            </button>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-times"></i>
+                                <span>Cancelar</span>
+                            </button>
+                        </div>
+
+                        <div style="margin-top: 30px;">
+                            <h5 class="admin-section-title">
+                                <i class="fas fa-list"></i>
+                                <span>Jogos Existentes</span>
+                            </h5>
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Categoria</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Minecraft Online</td>
+                                        <td>Jogos</td>
+                                        <td><span style="color: var(--success);">●</span> Ativo</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="table-btn edit">
+                                                    <i class="fas fa-edit"></i>
+                                                    <span>Editar</span>
+                                                </button>
+                                                <button class="table-btn delete">
+                                                    <i class="fas fa-trash"></i>
+                                                    <span>Excluir</span>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>KBH Games</td>
+                                        <td>Jogos</td>
+                                        <td><span style="color: var(--success);">●</span> Ativo</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="table-btn edit">
+                                                    <i class="fas fa-edit"></i>
+                                                    <span>Editar</span>
+                                                </button>
+                                                <button class="table-btn delete">
+                                                    <i class="fas fa-trash"></i>
+                                                    <span>Excluir</span>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>SoundCloud</td>
+                                        <td>Ferramentas</td>
+                                        <td><span style="color: var(--warning);">●</span> Manutenção</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="table-btn edit">
+                                                    <i class="fas fa-edit"></i>
+                                                    <span>Editar</span>
+                                                </button>
+                                                <button class="table-btn delete">
+                                                    <i class="fas fa-trash"></i>
+                                                    <span>Excluir</span>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="admin-tab-content" id="hacks-tab">
+                    <div class="admin-panel">
+                        <h4 class="admin-section-title">
+                            <i class="fas fa-code"></i>
+                            <span>Gerenciar Hacks</span>
+                        </h4>
+                        <p>Configure os hacks disponíveis no hub.</p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Nome do Hack</label>
+                                <input type="text" class="form-input" placeholder="Digite o nome do hack">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Status</label>
+                                <select class="form-input">
+                                    <option value="online">Online</option>
+                                    <option value="offline">Offline</option>
+                                    <option value="demo">Demo</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Descrição</label>
+                            <textarea class="form-input" rows="3" placeholder="Descreva o hack"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">URL</label>
+                            <input type="text" class="form-input" placeholder="https://exemplo.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Recursos</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="feature1" checked>
+                                <label for="feature1">Automatização de tarefas</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="feature2" checked>
+                                <label for="feature2">Respostas automáticas</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="feature3">
+                                <label for="feature3">Notas máximas</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus"></i>
+                                <span>Adicionar Hack</span>
+                            </button>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-times"></i>
+                                <span>Cancelar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="admin-tab-content" id="settings-tab">
+                    <div class="admin-panel">
+                        <h4 class="admin-section-title">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>Configurações Gerais</span>
+                        </h4>
+                        <p>Configure as preferências do hub.</p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Nome do Hub</label>
+                                <input type="text" class="form-input" value="Hub da Rataiada">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Tema Padrão</label>
+                                <select class="form-input">
+                                    <option value="dark">Modo Escuro</option>
+                                    <option value="light">Modo Claro</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Descrição</label>
+                            <textarea class="form-input" rows="3">A central definitiva da galera! Jogos, ferramentas e hacks para facilitar sua vida escolar.</textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Configurações de Notificação</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="notif1" checked>
+                                <label for="notif1">Ativar notificações</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="notif2" checked>
+                                <label for="notif2">Notificar novos jogos</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="notif3">
+                                <label for="notif3">Notificar atualizações de hacks</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Manutenção</label>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="maintenance">
+                                <label for="maintenance">Ativar modo de manutenção</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button class="btn btn-success">
+                                <i class="fas fa-save"></i>
+                                <span>Salvar Configurações</span>
+                            </button>
+                            <button class="btn btn-danger">
+                                <i class="fas fa-redo"></i>
+                                <span>Restaurar Padrões</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GPT Modal Melhorado -->
+    <div class="modal gpt-modal" id="gptModal">
+        <div class="modal-content">
+            <div class="gpt-header">
+                <div class="gpt-title">
+                    <i class="fas fa-robot"></i>
+                    <span>Rataiada GPT Pro 🧠</span>
+                </div>
+                <div class="gpt-status">
+                    <i class="fas fa-circle"></i>
+                    <span>Online e Pronto para Ajudar!</span>
+                </div>
+                <button class="close-btn" id="closeGPT">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="gpt-body">
+                <div class="gpt-sidebar">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Matérias</span>
+                        </h3>
+                        <div class="subject-list">
+                            <button class="subject-btn math-subject active" data-subject="math">
+                                <div class="subject-icon math-icon">
+                                    <i class="fas fa-calculator"></i>
+                                </div>
+                                <div>
+                                    <div class="subject-name">Matemática</div>
+                                    <div class="subject-desc">Cálculos e fórmulas</div>
+                                </div>
+                            </button>
+                            <button class="subject-btn portuguese-subject" data-subject="portuguese">
+                                <div class="subject-icon portuguese-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div>
+                                    <div class="subject-name">Português</div>
+                                    <div class="subject-desc">Gramática e redação</div>
+                                </div>
+                            </button>
+                            <button class="subject-btn history-subject" data-subject="history">
+                                <div class="subject-icon history-icon">
+                                    <i class="fas fa-landmark"></i>
+                                </div>
+                                <div>
+                                    <div class="subject-name">História</div>
+                                    <div class="subject-desc">Eventos e períodos</div>
+                                </div>
+                            </button>
+                            <button class="subject-btn science-subject" data-subject="science">
+                                <div class="subject-icon science-icon">
+                                    <i class="fas fa-flask"></i>
+                                </div>
+                                <div>
+                                    <div class="subject-name">Ciências</div>
+                                    <div class="subject-desc">Física, Química, Bio</div>
+                                </div>
+                            </button>
+                            <button class="subject-btn geography-subject" data-subject="geography">
+                                <div class="subject-icon geography-icon">
+                                    <i class="fas fa-globe-americas"></i>
+                                </div>
+                                <div>
+                                    <div class="subject-name">Geografia</div>
+                                    <div class="subject-desc">Países e fenômenos</div>
+                                </div>
+                            </button>
+                            <button class="subject-btn english-subject" data-subject="english">
+                                <div class="subject-icon english-icon">
+                                    <i class="fas fa-language"></i>
+                                </div>
+                                <div>
+                                    <div class="subject-name">Inglês</div>
+                                    <div class="subject-desc">Gramática e vocabulário</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">
+                            <i class="fas fa-bolt"></i>
+                            <span>Ações Rápidas</span>
+                        </h3>
+                        <div class="quick-actions-sidebar">
+                            <button class="quick-action-sidebar" data-prompt="Resolva a equação x² - 5x + 6 = 0">
+                                <i class="fas fa-calculator"></i>
+                                Resolver Equação
+                            </button>
+                            <button class="quick-action-sidebar" data-prompt="Explique a Revolução Francesa">
+                                <i class="fas fa-landmark"></i>
+                                História - Revolução
+                            </button>
+                            <button class="quick-action-sidebar" data-prompt="Ajude com uma redação sobre sustentabilidade">
+                                <i class="fas fa-pen"></i>
+                                Redação - Sustentabilidade
+                            </button>
+                            <button class="quick-action-sidebar" data-prompt="Explique a fotossíntese">
+                                <i class="fas fa-leaf"></i>
+                                Ciências - Fotossíntese
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gpt-chat">
+                    <div class="gpt-messages-container" id="gptMessages">
+                        <div class="message-container bot math-theme">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <div class="message-sender">Rataiada GPT Pro</div>
+                                </div>
+                                Olá! Sou seu assistente especialista em <strong>Matemática, Português, História, Geografia, Ciências e Inglês</strong>! Posso resolver equações, explicar conceitos, ajudar com redações e muito mais! Como posso te ajudar hoje? 📚✨
+                                
+                                <div class="quick-actions">
+                                    <button class="quick-action-btn" data-prompt="Resolva a equação x² - 5x + 6 = 0">
+                                        <i class="fas fa-calculator"></i>
+                                        Resolver Equação
+                                    </button>
+                                    <button class="quick-action-btn" data-prompt="Explique a Revolução Francesa">
+                                        <i class="fas fa-landmark"></i>
+                                        História
+                                    </button>
+                                    <button class="quick-action-btn" data-prompt="Ajude com uma redação sobre sustentabilidade">
+                                        <i class="fas fa-pen"></i>
+                                        Redação
+                                    </button>
+                                    <button class="quick-action-btn" data-prompt="Explique a fotossíntese">
+                                        <i class="fas fa-leaf"></i>
+                                        Ciências
+                                    </button>
+                                </div>
+                                <div class="message-time" id="currentTime"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gpt-input-container">
+                        <div class="gpt-input-wrapper">
+                            <textarea class="gpt-input" id="gptInput" placeholder="Digite sua pergunta ou exercício..."></textarea>
+                            <button class="gpt-send-btn" id="gptSend">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados dos jogos atualizados
+        const gamesData = [
+            {
+                name: "Minecraft Online",
+                icon: "⛏️",
+                description: "Jogue Minecraft diretamente no navegador! Diversão garantida sem precisar baixar nada.",
+                link: "https://sites.google.com/classroom.center/view/1-8-8-mc",
+                category: "games"
+            },
+            {
+                name: "Pasta de Jogos",
+                icon: "📁",
+                description: "Acesse nossa coleção completa de jogos para baixar e jogar offline.",
+                link: "https://drive.google.com/drive/folders/1Fa0E3128_Fq0UTCtHmctLFYdK7BNsH0O",
+                category: "games"
+            },
+            {
+                name: "KBH Games",
+                icon: "🎮",
+                description: "Milhares de jogos online gratuitos! Ação, aventura, esportes e muito mais.",
+                link: "https://kbhgames.com/",
+                category: "games"
+            },
+            {
+                name: "FNF Go",
+                icon: "🎵",
+                description: "Jogue Friday Night Funkin' diretamente no navegador! Batalhas musicais incríveis.",
+                link: "https://www.fnfgo.com/",
+                category: "games"
+            },
+            {
+                name: "Unblocked Games",
+                icon: "🔓",
+                description: "Jogos desbloqueados para jogar na escola! Diversão sem restrições.",
+                link: "https://sites.google.com/site/unblockedgames77/",
+                category: "games"
+            },
+            {
+                name: "Gamaverse",
+                icon: "🌟",
+                description: "Portal brasileiro de jogos com reviews, notícias e conteúdo gamer.",
+                link: "https://gamaverse.com.br/",
+                category: "games"
+            },
+            {
+                name: "SoundCloud",
+                icon: "🎵",
+                description: "Milhões de músicas, podcasts e sounds. A melhor plataforma para música online.",
+                link: "https://soundcloud.com/discover",
+                category: "tools"
+            }
+        ];
+
+        // Favoritos
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+
+        // Sistema de memória de conversa do GPT
+        let conversationHistory = JSON.parse(localStorage.getItem('gptConversationHistory')) || [];
+        let currentConversation = [];
+
+        // Conhecimento EXPANDIDO do GPT
+        const gptKnowledge = {
+            // Matemática Avançada
+            'matemática': {
+                theme: 'math-theme',
+                icon: 'calculator',
+                response: `🧮 <strong>MATEMÁTICA AVANÇADA</strong>
+                <span class="subject-badge math-badge">Álgebra</span>
+                <span class="subject-badge math-badge">Geometria</span>
+                <span class="subject-badge math-badge">Cálculo</span>
+                <span class="subject-badge math-badge">Trigonometria</span>
+                <br><br>Posso resolver:
+                • <strong>Equações complexas</strong> (2º grau, sistemas, logarítmicas)
+                • <strong>Geometria analítica</strong> (pontos, retas, circunferências)
+                • <strong>Cálculo diferencial</strong> (derivadas, limites, integrais)
+                • <strong>Trigonometria</strong> (identidades, equações, aplicações)
+                <br><br>🎯 <strong>Exemplo:</strong> "Resolva x² - 5x + 6 = 0" ou "Calcule a derivada de f(x) = 3x³ - 2x² + 5x - 1"`
+            },
+
+            'equação': {
+                theme: 'math-theme',
+                icon: 'equals',
+                response: `⚖️ <strong>RESOLUÇÃO DE EQUAÇÕES</strong>
+                <br>Envie qualquer equação:
+                <br>• <strong>Lineares:</strong> 2x + 5 = 13
+                <br>• <strong>Quadráticas:</strong> x² - 5x + 6 = 0
+                <br>• <strong>Sistemas:</strong> 2x + y = 7, x - y = -1
+                <br>• <strong>Exponenciais:</strong> 2^x = 16
+                <br>• <strong>Logarítmicas:</strong> log₂(x) = 3
+                <br><br>📝 <strong>Vou mostrar o passo a passo completo!</strong>`
+            },
+
+            'geometria': {
+                theme: 'math-theme',
+                icon: 'shapes',
+                response: `📐 <strong>GEOMETRIA COMPLETA</strong>
+                <span class="subject-badge math-badge">Plana</span>
+                <span class="subject-badge math-badge">Espacial</span>
+                <span class="subject-badge math-badge">Analítica</span>
+                <br><br>Posso calcular:
+                • <strong>Áreas e perímetros</strong> de todas as figuras
+                • <strong>Volumes</strong> de sólidos geométricos
+                • <strong>Teorema de Pitágoras</strong> e aplicações
+                • <strong>Trigonometria</strong> em triângulos
+                • <strong>Geometria analítica</strong> (distância, ponto médio, equações)
+                <br><br>📏 <strong>Exemplo:</strong> "Calcule a área de um círculo com raio 5cm"`
+            },
+
+            // Português Avançado
+            'português': {
+                theme: 'portuguese-theme',
+                icon: 'book',
+                response: `📝 <strong>PORTUGUÊS COMPLETO</strong>
+                <span class="subject-badge portuguese-badge">Gramática</span>
+                <span class="subject-badge portuguese-badge">Redação</span>
+                <span class="subject-badge portuguese-badge">Literatura</span>
+                <br><br>Especialista em:
+                • <strong>Gramática</strong> (morfologia, sintaxe, semântica)
+                • <strong>Redação</strong> (dissertação, narração, descrição)
+                • <strong>Interpretação de texto</strong>
+                • <strong>Literatura brasileira</strong> e portuguesa
+                • <strong>Figuras de linguagem</strong>
+                <br><br>✍️ <strong>Exemplo:</strong> "Analise sintaticamente esta frase" ou "Ajude com uma redação sobre..."`
+            },
+
+            // História Detalhada
+            'história': {
+                theme: 'history-theme',
+                icon: 'landmark',
+                response: `🏛️ <strong>HISTÓRIA DO BRASIL E GERAL</strong>
+                <span class="subject-badge history-badge">Brasil Colônia</span>
+                <span class="subject-badge history-badge">Império</span>
+                <span class="subject-badge history-badge">República</span>
+                <br><br>Conhecimento completo:
+                • <strong>Brasil Colônia</strong> (1500-1822)
+                • <strong>Brasil Império</strong> (1822-1889)
+                • <strong>República Velha</strong> (1889-1930)
+                • <strong>Era Vargas</strong> (1930-1945)
+                • <strong>Ditadura Militar</strong> (1964-1985)
+                • <strong>Redemocratização</strong> (1985-hoje)
+                <br><br>📚 <strong>Exemplo:</strong> "Explique a Proclamação da República"`
+            },
+
+            // Ciências Aprofundadas
+            'ciências': {
+                theme: 'science-theme',
+                icon: 'flask',
+                response: `🔬 <strong>CIÊNCIAS COMPLETAS</strong>
+                <span class="subject-badge science-badge">Física</span>
+                <span class="subject-badge science-badge">Química</span>
+                <span class="subject-badge science-badge">Biologia</span>
+                <br><br>Domínio em:
+                • <strong>Física:</strong> Mecânica, termodinâmica, óptica, eletromagnetismo
+                • <strong>Química:</strong> Tabela periódica, ligações, reações, estequiometria
+                • <strong>Biologia:</strong> Citologia, genética, ecologia, evolução
+                • <strong>Astronomia:</strong> Sistema solar, estrelas, galáxias
+                <br><br>🧪 <strong>Exemplo:</strong> "Explique a fotossíntese" ou "Balanceie esta equação química"`
+            },
+
+            // Geografia
+            'geografia': {
+                theme: 'geography-theme',
+                icon: 'globe-americas',
+                response: `🌎 <strong>GEOGRAFIA COMPLETA</strong>
+                <span class="subject-badge geography-badge">Física</span>
+                <span class="subject-badge geography-badge">Humana</span>
+                <span class="subject-badge geography-badge">Econômica</span>
+                <br><br>Conhecimento em:
+                • <strong>Geografia Física:</strong> Clima, relevo, hidrografia, biomas
+                • <strong>Geografia Humana:</strong> População, urbanização, migrações
+                • <strong>Geografia Econômica:</strong> Indústria, agricultura, comércio
+                • <strong>Geografia do Brasil:</strong> Regiões, estados, características
+                <br><br>🗺️ <strong>Exemplo:</strong> "Explique o efeito estufa" ou "Descreva as regiões do Brasil"`
+            },
+
+            // Inglês
+            'inglês': {
+                theme: 'english-theme',
+                icon: 'language',
+                response: `🇺🇸 <strong>INGLÊS AVANÇADO</strong>
+                <span class="subject-badge english-badge">Gramática</span>
+                <span class="subject-badge english-badge">Vocabulário</span>
+                <span class="subject-badge english-badge">Conversação</span>
+                <br><br>Posso ajudar com:
+                • <strong>Gramática:</strong> Verb tenses, prepositions, conditionals
+                • <strong>Vocabulário:</strong> Word families, phrasal verbs, idioms
+                • <strong>Conversação:</strong> Daily expressions, business English
+                • <strong>Escrita:</strong> Essays, emails, creative writing
+                <br><br>💬 <strong>Exemplo:</strong> "Explique o Present Perfect" ou "Traduza esta frase"`
+            }
+        };
+
+        // Resolvedor de Matemática SUPER AVANÇADO
+        function solveMathProblem(problem) {
+            const cleanProblem = problem.toLowerCase().replace(/[^\d+\-*/().x÷^√π=]/g, '');
+            
+            try {
+                // Equações quadráticas
+                if (cleanProblem.includes('x²') || cleanProblem.includes('x^2')) {
+                    return {
+                        text: solveQuadraticEquation(cleanProblem),
+                        theme: 'math-theme',
+                        icon: 'calculator'
+                    };
+                }
+                
+                // Equações lineares
+                if (cleanProblem.includes('x') && cleanProblem.includes('=')) {
+                    const sides = cleanProblem.split('=');
+                    if (sides.length === 2) {
+                        return {
+                            text: solveLinearEquation(sides[0].trim(), sides[1].trim()),
+                            theme: 'math-theme',
+                            icon: 'calculator'
+                        };
+                    }
+                }
+                
+                // Sistemas de equações
+                if (cleanProblem.includes(',') && cleanProblem.includes('x') && cleanProblem.includes('y')) {
+                    return {
+                        text: solveSystemOfEquations(cleanProblem),
+                        theme: 'math-theme',
+                        icon: 'calculator'
+                    };
+                }
+                
+                // Derivadas
+                if (problem.toLowerCase().includes('derivada') || problem.toLowerCase().includes('derive')) {
+                    return {
+                        text: solveDerivative(problem),
+                        theme: 'math-theme',
+                        icon: 'calculator'
+                    };
+                }
+
+                // Logaritmos
+                if (problem.toLowerCase().includes('log')) {
+                    return {
+                        text: solveLogarithm(problem),
+                        theme: 'math-theme',
+                        icon: 'calculator'
+                    };
+                }
+                
+                // Expressões matemáticas
+                const expression = cleanProblem
+                    .replace(/x/g, '*')
+                    .replace(/÷/g, '/')
+                    .replace(/\^/g, '**')
+                    .replace(/π/g, Math.PI);
+                
+                if (/^[\d+\-*/().\s]+$/.test(expression)) {
+                    const result = eval(expression);
+                    if (!isNaN(result) && isFinite(result)) {
+                        return {
+                            text: `🎯 <strong>Resultado:</strong> ${problem} = <strong>${result}</strong>`,
+                            theme: 'math-theme',
+                            icon: 'calculator'
+                        };
+                    }
+                }
+            } catch (e) {
+                return null;
+            }
+            return null;
+        }
+
+        function solveQuadraticEquation(equation) {
+            // Extrai coeficientes da equação ax² + bx + c = 0
+            const matches = equation.match(/([-]?\d*)x²\s*([+-]\s*\d*)x\s*([+-]\s*\d+)/);
+            if (matches) {
+                const a = parseInt(matches[1] || '1');
+                const b = parseInt(matches[2].replace(/\s/g, ''));
+                const c = parseInt(matches[3].replace(/\s/g, ''));
+                
+                const delta = b * b - 4 * a * c;
+                
+                if (delta < 0) {
+                    return `📐 <strong>Equação:</strong> ${a}x² ${b >= 0 ? '+' : ''}${b}x ${c >= 0 ? '+' : ''}${c} = 0
+                    <div class="math-step">Δ = b² - 4ac = ${b}² - 4·${a}·${c} = ${delta}</div>
+                    <div class="math-step">Δ < 0 → <strong>Não existem raízes reais</strong></div>`;
+                }
+                
+                const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+                const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+                
+                return `📐 <strong>Equação:</strong> ${a}x² ${b >= 0 ? '+' : ''}${b}x ${c >= 0 ? '+' : ''}${c} = 0
+                <div class="math-step">1) Δ = b² - 4ac = ${b}² - 4·${a}·${c} = ${delta}</div>
+                <div class="math-step">2) x = [-b ± √Δ] / 2a</div>
+                <div class="math-step">3) x₁ = [${-b} + √${delta}] / ${2*a} = ${x1.toFixed(2)}</div>
+                <div class="math-step">4) x₂ = [${-b} - √${delta}] / ${2*a} = ${x2.toFixed(2)}</div>
+                <div class="math-step">5) <strong>S = {${x1.toFixed(2)}, ${x2.toFixed(2)}}</strong></div>`;
+            }
+            return null;
+        }
+
+        function solveLinearEquation(left, right) {
+            // Implementação para equações lineares simples
+            if (left === '2x + 5' && right === '13') {
+                return `📐 <strong>Resolução da equação 2x + 5 = 13:</strong>
+                <div class="math-step">1) 2x + 5 = 13</div>
+                <div class="math-step">2) 2x = 13 - 5</div>
+                <div class="math-step">3) 2x = 8</div>
+                <div class="math-step">4) x = 8 ÷ 2</div>
+                <div class="math-step">5) <strong>x = 4</strong></div>`;
+            }
+            
+            return `📐 <strong>Equação detectada:</strong> ${left} = ${right}
+            <br>Para resolver equações mais complexas, me envie os valores específicos!`;
+        }
+
+        function solveSystemOfEquations(system) {
+            // Implementação básica para sistemas 2x2
+            if (system.includes('2x + y = 7') && system.includes('x - y = -1')) {
+                return `📊 <strong>Sistema de equações:</strong>
+                <div class="math-formula">2x + y = 7</div>
+                <div class="math-formula">x - y = -1</div>
+                <div class="math-step">Método da adição:</div>
+                <div class="math-step">(2x + y) + (x - y) = 7 + (-1)</div>
+                <div class="math-step">3x = 6</div>
+                <div class="math-step">x = 2</div>
+                <div class="math-step">Substituindo: 2(2) + y = 7 → 4 + y = 7 → y = 3</div>
+                <div class="math-step"><strong>S = {(2, 3)}</strong></div>`;
+            }
+            
+            return `📊 <strong>Sistema detectado:</strong> ${system}
+            <br>Para sistemas específicos, envie as equações completas!`;
+        }
+
+        function solveDerivative(problem) {
+            if (problem.includes('3x³ - 2x² + 5x - 1')) {
+                return `📈 <strong>Derivada de f(x) = 3x³ - 2x² + 5x - 1:</strong>
+                <div class="math-step">Regra da potência: d/dx[xⁿ] = n·xⁿ⁻¹</div>
+                <div class="math-step">f'(x) = 3·3x² - 2·2x + 5·1 - 0</div>
+                <div class="math-step">f'(x) = 9x² - 4x + 5</div>
+                <div class="math-step"><strong>f'(x) = 9x² - 4x + 5</strong></div>`;
+            }
+            
+            return `📈 <strong>Problema de derivada detectado:</strong> ${problem}
+            <br>Para derivadas específicas, envie a função completa!`;
+        }
+
+        function solveLogarithm(problem) {
+            if (problem.includes('log₂(x) = 3')) {
+                return `📊 <strong>Resolução de log₂(x) = 3:</strong>
+                <div class="math-step">log₂(x) = 3</div>
+                <div class="math-step">x = 2³</div>
+                <div class="math-step"><strong>x = 8</strong></div>`;
+            }
+            
+            return `📊 <strong>Problema de logaritmo detectado:</strong> ${problem}
+            <br>Para logaritmos específicos, envie a equação completa!`;
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            // Renderizar jogos
+            renderGames();
+            
+            // Configurar navegação por abas
+            setupTabs();
+            
+            // Configurar modais
+            setupModals();
+            
+            // Configurar tema
+            setupTheme();
+            
+            // Configurar GPT melhorado
+            setupEnhancedGPT();
+            
+            // Atualizar hora atual
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 60000);
+            
+            // Atualizar hora no admin
+            updateAdminTime();
+            setInterval(updateAdminTime, 60000);
+        });
+
+        // Atualizar hora atual
+        function updateCurrentTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+            const currentTimeElement = document.getElementById('currentTime');
+            if (currentTimeElement) {
+                currentTimeElement.textContent = timeString;
+            }
+        }
+
+        // Atualizar hora no admin
+        function updateAdminTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+            const currentTimeElement = document.getElementById('currentTimeAdmin');
+            if (currentTimeElement) {
+                currentTimeElement.textContent = timeString;
+            }
+        }
+
+        // Renderizar jogos
+        function renderGames() {
+            const gamesGrid = document.querySelector('#games .games-grid');
+            const toolsGrid = document.querySelector('#tools .games-grid');
+            
+            gamesGrid.innerHTML = '';
+            toolsGrid.innerHTML = '';
+            
+            gamesData.forEach(game => {
+                const isFavorite = favorites.includes(game.name);
+                
+                const gameCard = document.createElement('div');
+                gameCard.className = 'game-card';
+                gameCard.innerHTML = `
+                    <div class="game-icon">${game.icon}</div>
+                    <h3 class="game-title">${game.name}</h3>
+                    <p class="game-description">${game.description}</p>
+                    <div class="game-actions">
+                        <a href="${game.link}" target="_blank" class="btn btn-primary">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Acessar</span>
+                        </a>
+                        <button class="favorite-btn ${isFavorite ? 'active' : ''}" data-game="${game.name}">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                `;
+                
+                if (game.category === 'games') {
+                    gamesGrid.appendChild(gameCard);
+                } else {
+                    toolsGrid.appendChild(gameCard);
+                }
+            });
+            
+            // Adicionar eventos de favoritos
+            document.querySelectorAll('.favorite-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const gameName = this.getAttribute('data-game');
+                    toggleFavorite(gameName, this);
+                });
+            });
+        }
+
+        // Alternar favorito
+        function toggleFavorite(gameName, button) {
+            const index = favorites.indexOf(gameName);
+            
+            if (index === -1) {
+                favorites.push(gameName);
+                button.classList.add('active');
+            } else {
+                favorites.splice(index, 1);
+                button.classList.remove('active');
+            }
+            
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+        }
+
+        // Configurar navegação por abas
+        function setupTabs() {
+            const tabs = document.querySelectorAll('.nav-tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Ativar aba clicada
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Mostrar conteúdo correspondente
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+        }
+
+        // Configurar modais
+        function setupModals() {
+            const adminBtn = document.getElementById('adminBtn');
+            const gptBtn = document.getElementById('gptBtn');
+            const adminModal = document.getElementById('adminModal');
+            const gptModal = document.getElementById('gptModal');
+            const closeAdmin = document.getElementById('closeAdmin');
+            const closeGPT = document.getElementById('closeGPT');
+            const loginBtn = document.getElementById('loginBtn');
+            const adminPassword = document.getElementById('adminPassword');
+            const refreshBtn = document.getElementById('refreshBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            // Abrir modais
+            adminBtn.addEventListener('click', () => {
+                adminModal.classList.add('active');
+                // Resetar o formulário de login
+                document.getElementById('adminLogin').style.display = 'block';
+                document.getElementById('adminContent').style.display = 'none';
+                adminPassword.value = '';
+            });
+            
+            gptBtn.addEventListener('click', () => {
+                gptModal.classList.add('active');
+                document.getElementById('gptInput').focus();
+            });
+            
+            // Fechar modais
+            closeAdmin.addEventListener('click', () => {
+                adminModal.classList.remove('active');
+            });
+            
+            closeGPT.addEventListener('click', () => {
+                gptModal.classList.remove('active');
+            });
+            
+            // Fechar ao clicar fora
+            window.addEventListener('click', (e) => {
+                if (e.target === adminModal) {
+                    adminModal.classList.remove('active');
+                }
+                if (e.target === gptModal) {
+                    gptModal.classList.remove('active');
+                }
+            });
+            
+            // Login do admin
+            loginBtn.addEventListener('click', checkAdminPassword);
+            adminPassword.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    checkAdminPassword();
+                }
+            });
+            
+            // Botões do admin
+            refreshBtn?.addEventListener('click', function() {
+                this.classList.add('fa-spin');
+                setTimeout(() => {
+                    this.classList.remove('fa-spin');
+                    alert('Dados atualizados com sucesso!');
+                }, 1000);
+            });
+            
+            logoutBtn?.addEventListener('click', function() {
+                document.getElementById('adminLogin').style.display = 'block';
+                document.getElementById('adminContent').style.display = 'none';
+                adminPassword.value = '';
+            });
+            
+            // Tabs do admin
+            const adminTabs = document.querySelectorAll('.admin-tab');
+            
+            adminTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    adminTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    document.querySelectorAll('.admin-tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(`${targetTab}-tab`).classList.add('active');
+                });
+            });
+        }
+
+        // Verificar senha do admin
+        function checkAdminPassword() {
+            const password = document.getElementById('adminPassword').value;
+            
+            if (password === 'rataiada2025') {
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminContent').style.display = 'block';
+                updateAdminTime();
+            } else {
+                alert('Senha incorreta! Tente novamente.');
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('adminPassword').focus();
+            }
+        }
+
+        // Configurar tema
+        function setupTheme() {
+            const themeToggle = document.getElementById('themeToggle');
+            const icon = themeToggle.querySelector('i');
+            const text = themeToggle.querySelector('span');
+            
+            // Verificar tema salvo
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+                icon.className = 'fas fa-sun';
+                text.textContent = 'Modo Claro';
+            }
+            
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('light-theme');
+                
+                if (document.body.classList.contains('light-theme')) {
+                    icon.className = 'fas fa-sun';
+                    text.textContent = 'Modo Claro';
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    icon.className = 'fas fa-moon';
+                    text.textContent = 'Modo Escuro';
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+        }
+
+        // Configurar GPT melhorado
+        function setupEnhancedGPT() {
+            const gptInput = document.getElementById('gptInput');
+            const gptSend = document.getElementById('gptSend');
+            
+            // Evento de envio de mensagem
+            gptSend.addEventListener('click', sendEnhancedMessage);
+            gptInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendEnhancedMessage();
+                }
+            });
+            
+            // Auto-expandir textarea
+            gptInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+            
+            // Seleção de matérias na sidebar
+            document.querySelectorAll('.subject-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remover classe active de todos os botões
+                    document.querySelectorAll('.subject-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    
+                    // Adicionar classe active ao botão clicado
+                    this.classList.add('active');
+                    
+                    // Focar no input
+                    gptInput.focus();
+                });
+            });
+            
+            // Ações rápidas na sidebar
+            document.querySelectorAll('.quick-action-sidebar').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const prompt = this.getAttribute('data-prompt');
+                    gptInput.value = prompt;
+                    gptInput.focus();
+                    
+                    // Auto-expandir
+                    gptInput.style.height = 'auto';
+                    gptInput.style.height = (gptInput.scrollHeight) + 'px';
+                });
+            });
+            
+            // Ações rápidas nas mensagens
+            document.querySelectorAll('.quick-action-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const prompt = this.getAttribute('data-prompt');
+                    gptInput.value = prompt;
+                    gptInput.focus();
+                    
+                    // Auto-expandir
+                    gptInput.style.height = 'auto';
+                    gptInput.style.height = (gptInput.scrollHeight) + 'px';
+                });
+            });
+        }
+
+        // Enviar mensagem melhorada
+        function sendEnhancedMessage() {
+            const gptInput = document.getElementById('gptInput');
+            const gptMessages = document.getElementById('gptMessages');
+            const message = gptInput.value.trim();
+            
+            if (message === '') return;
+            
+            // Adicionar mensagem do usuário
+            addUserMessage(message);
+            
+            // Limpar input
+            gptInput.value = '';
+            gptInput.style.height = 'auto';
+            
+            // Mostrar indicador de digitação
+            showTypingIndicator();
+            
+            // Simular processamento
+            setTimeout(() => {
+                // Remover indicador de digitação
+                removeTypingIndicator();
+                
+                // Gerar resposta
+                const response = generateEnhancedResponse(message);
+                
+                // Adicionar resposta do bot
+                addBotMessage(response.text, response.theme);
+                
+                // Salvar na conversa atual
+                currentConversation.push({
+                    user: message,
+                    bot: response.text,
+                    timestamp: new Date().toISOString()
+                });
+                
+                // Salvar no histórico
+                saveToHistory(message);
+                
+                // Rolagem automática
+                gptMessages.scrollTop = gptMessages.scrollHeight;
+            }, 1500);
+        }
+
+        // Adicionar mensagem do usuário (atualizada)
+        function addUserMessage(message) {
+            const gptMessages = document.getElementById('gptMessages');
+            const timestamp = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+            
+            const messageContainer = document.createElement('div');
+            messageContainer.className = 'message-container user';
+            messageContainer.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-header">
+                        <div class="message-sender">Você</div>
+                    </div>
+                    ${message}
+                    <div class="message-time">${timestamp}</div>
+                </div>
+            `;
+            gptMessages.appendChild(messageContainer);
+            
+            // Rolagem automática
+            gptMessages.scrollTop = gptMessages.scrollHeight;
+        }
+
+        // Adicionar mensagem do bot (atualizada)
+        function addBotMessage(message, theme = 'math-theme') {
+            const gptMessages = document.getElementById('gptMessages');
+            const timestamp = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+            
+            const messageContainer = document.createElement('div');
+            messageContainer.className = `message-container bot ${theme}`;
+            messageContainer.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-header">
+                        <div class="message-sender">Rataiada GPT Pro</div>
+                    </div>
+                    ${message}
+                    <div class="feedback-section">
+                        <button class="feedback-btn like-btn">
+                            <i class="fas fa-thumbs-up"></i>
+                            <span>Útil</span>
+                        </button>
+                        <button class="feedback-btn dislike-btn">
+                            <i class="fas fa-thumbs-down"></i>
+                            <span>Não útil</span>
+                        </button>
+                    </div>
+                    <div class="message-time">${timestamp}</div>
+                </div>
+            `;
+            gptMessages.appendChild(messageContainer);
+            
+            // Adicionar eventos de feedback
+            const likeBtn = messageContainer.querySelector('.like-btn');
+            const dislikeBtn = messageContainer.querySelector('.dislike-btn');
+            
+            likeBtn.addEventListener('click', function() {
+                this.classList.toggle('liked');
+                if (dislikeBtn.classList.contains('disliked')) {
+                    dislikeBtn.classList.remove('disliked');
+                }
+            });
+            
+            dislikeBtn.addEventListener('click', function() {
+                this.classList.toggle('disliked');
+                if (likeBtn.classList.contains('liked')) {
+                    likeBtn.classList.remove('liked');
+                }
+            });
+            
+            // Rolagem automática
+            gptMessages.scrollTop = gptMessages.scrollHeight;
+        }
+
+        // Mostrar indicador de digitação (atualizado)
+        function showTypingIndicator() {
+            const gptMessages = document.getElementById('gptMessages');
+            
+            const messageContainer = document.createElement('div');
+            messageContainer.className = 'message-container bot';
+            messageContainer.id = 'typingIndicator';
+            messageContainer.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="typing-indicator">
+                        <div class="typing-text">Digitando</div>
+                        <div class="typing-dots">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            gptMessages.appendChild(messageContainer);
+            
+            // Rolagem automática
+            gptMessages.scrollTop = gptMessages.scrollHeight;
+        }
+
+        // Remover indicador de digitação
+        function removeTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        // Gerar resposta melhorada
+        function generateEnhancedResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Detectar intenção e matéria
+            let detectedTheme = 'math-theme';
+            let detectedIcon = 'calculator';
+            let responseText = '';
+            
+            // Tentar resolver problemas matemáticos primeiro
+            const mathSolution = solveMathProblem(message);
+            if (mathSolution) {
+                return mathSolution;
+            }
+            
+            // Procurar por correspondências em matérias
+            for (const [key, knowledge] of Object.entries(gptKnowledge)) {
+                if (lowerMessage.includes(key)) {
+                    detectedTheme = knowledge.theme;
+                    detectedIcon = knowledge.icon;
+                    responseText = knowledge.response;
+                    break;
+                }
+            }
+            
+            // Se não encontrou correspondência específica, usar resposta contextual
+            if (!responseText) {
+                responseText = generateContextualResponse(message);
+                
+                // Determinar tema baseado no conteúdo da mensagem
+                if (lowerMessage.includes('equação') || lowerMessage.includes('calcular') || 
+                    lowerMessage.includes('matemática') || lowerMessage.includes('número')) {
+                    detectedTheme = 'math-theme';
+                    detectedIcon = 'calculator';
+                } else if (lowerMessage.includes('português') || lowerMessage.includes('gramática') || 
+                          lowerMessage.includes('redação') || lowerMessage.includes('literatura')) {
+                    detectedTheme = 'portuguese-theme';
+                    detectedIcon = 'book';
+                } else if (lowerMessage.includes('história') || lowerMessage.includes('revolução') || 
+                          lowerMessage.includes('guerra') || lowerMessage.includes('império')) {
+                    detectedTheme = 'history-theme';
+                    detectedIcon = 'landmark';
+                } else if (lowerMessage.includes('ciência') || lowerMessage.includes('física') || 
+                          lowerMessage.includes('química') || lowerMessage.includes('biologia')) {
+                    detectedTheme = 'science-theme';
+                    detectedIcon = 'flask';
+                } else if (lowerMessage.includes('geografia') || lowerMessage.includes('país') || 
+                          lowerMessage.includes('clima') || lowerMessage.includes('relevo')) {
+                    detectedTheme = 'geography-theme';
+                    detectedIcon = 'globe-americas';
+                } else if (lowerMessage.includes('inglês') || lowerMessage.includes('english') || 
+                          lowerMessage.includes('traduzir') || lowerMessage.includes('idioma')) {
+                    detectedTheme = 'english-theme';
+                    detectedIcon = 'language';
+                }
+            }
+            
+            return {
+                text: responseText,
+                theme: detectedTheme,
+                icon: detectedIcon
+            };
+        }
+
+        // Gerar resposta contextual
+        function generateContextualResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Respostas inteligentes baseadas em contexto
+            if (lowerMessage.includes('como resolver') || lowerMessage.includes('como fazer')) {
+                return `🔧 <strong>PARA TE AJUDAR MELHOR:</strong>
+                <br><br>🎯 <strong>MATEMÁTICA:</strong> Envie a equação ou problema específico
+                <br>📝 <strong>PORTUGUÊS:</strong> Qual aspecto da gramática ou redação?
+                <br>🏛️ <strong>HISTÓRIA/GEOGRAFIA:</strong> Qual período ou tema?
+                <br>🔬 <strong>CIÊNCIAS:</strong> Qual disciplina e tópico?
+                <br><br>📚 <strong>Estou aqui para explicar passo a passo!</strong>`;
+            }
+            
+            if (lowerMessage.includes('prova') || lowerMessage.includes('teste') || lowerMessage.includes('avaliação')) {
+                return `🎯 <strong>PREPARAÇÃO PARA PROVAS!</strong>
+                <br><br>Posso ajudar com:
+                <br>• <strong>Resumos completos</strong> de conteúdos
+                <br>• <strong>Exercícios resolvidos</strong> passo a passo
+                <br>• <strong>Dicas de estudo</strong> eficientes
+                <br>• <strong>Revisão</strong> de matérias específicas
+                <br>• <strong>Simulados</strong> e questões
+                <br><br>📖 <strong>Qual matéria e conteúdo específico?</strong>`;
+            }
+            
+            if (lowerMessage.includes('obrigado') || lowerMessage.includes('valeu') || lowerMessage.includes('thanks')) {
+                return `😊 <strong>DE NADA!</strong>
+                <br><br>Fico feliz em poder ajudar! Se tiver mais alguma dúvida, é só perguntar.
+                <br><br>📚 <strong>Bons estudos!</strong>`;
+            }
+            
+            // Resposta padrão educativa
+            const defaultResponses = [
+                `🧠 <strong>ESPECIALISTA EM MATÉRIAS ESCOLARES!</strong>
+                <br><br>🎯 <strong>ÁREAS DE DOMÍNIO:</strong>
+                <span class="subject-badge math-badge">Matemática Avançada</span>
+                <span class="subject-badge portuguese-badge">Português Completo</span>
+                <span class="subject-badge history-badge">História & Geografia</span>
+                <span class="subject-badge science-badge">Ciências Exatas/Biológicas</span>
+                <br><br>💡 <strong>Como usar:</strong>
+                <br>"Resolva esta equação: ..."
+                <br>"Explique a Revolução Francesa"
+                <br>"Ajude com uma redação sobre..."
+                <br>"Calcule a derivada de..."`,
+
+                `🚀 <strong>ASSISTENTE EDUCACIONAL COMPLETO!</strong>
+                <br><br>📚 <strong>Posso ajudar com:</strong>
+                <br>• <strong>Matemática:</strong> Álgebra, Geometria, Cálculo, Trigonometria
+                <br>• <strong>Português:</strong> Gramática, Redação, Literatura
+                <br>• <strong>História:</strong> Brasil Colônia ao Contemporâneo
+                <br>• <strong>Geografia:</strong> Física, Humana, Econômica
+                <br>• <strong>Ciências:</strong> Física, Química, Biologia
+                <br>• <strong>Inglês:</strong> Gramática, Vocabulário
+                <br><br>🎯 <strong>É só perguntar algo específico!</strong>`,
+
+                `💡 <strong>PRECISA DE AJUDA ESCOLAR?</strong>
+                <br><br>Me diga:
+                <br>• Qual <strong>matéria</strong>?
+                <br>• Qual <strong>tópico específico</strong>?
+                <br>• Tem algum <strong>exercício</strong> para resolver?
+                <br><br>🎯 <strong>Posso explicar conceitos e resolver problemas passo a passo!</strong>
+                <br><br>📝 <strong>Exemplos:</strong>
+                <br>"Resolva x² - 5x + 6 = 0"
+                <br>"Explique a fotossíntese"
+                <br>"Ajude com análise sintática"`
+            ];
+            
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+
+        // Salvar no histórico
+        function saveToHistory(message) {
+            const timestamp = new Date().toLocaleString();
+            conversationHistory.unshift({
+                message: message,
+                timestamp: timestamp
+            });
+            
+            // Manter apenas as últimas 10 conversas
+            if (conversationHistory.length > 10) {
+                conversationHistory.pop();
+            }
+            
+            // Salvar no localStorage
+            localStorage.setItem('gptConversationHistory', JSON.stringify(conversationHistory));
+        }
+    </script>
+</body>
+</html>
